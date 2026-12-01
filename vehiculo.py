@@ -34,7 +34,6 @@ class Vehiculo:
         return f"[{self.matricula}] {self.modelo} | Batería: {self.nivel_bateria:.1f}% | Total: {self.kilometros_totales} km"
 
         # En __init__: inicializamos el atributo protegido con guion bajo
-self._nivel_bateria: float = 100.0
 
 @property
 def nivel_bateria(self) -> float:
@@ -47,3 +46,13 @@ def nivel_bateria(self, nuevo_nivel: float) -> None:
     if nuevo_nivel < 0.0 or nuevo_nivel > 100.0:
         raise ValueError(f"Nivel de batería inválido: {nuevo_nivel}%. Debe estar entre 0 y 100.")
     self._nivel_bateria = nuevo_nivel
+
+@property
+def kilometros_totales(self) -> float:
+    return self._kilometros_totales
+
+@kilometros_totales.setter
+def kilometros_totales(self, nuevos_km: float) -> None:
+    if nuevos_km < self._kilometros_totales:
+        raise ValueError("Los kilómetros no pueden disminuir (fraude de odómetro).")
+    self._kilometros_totales = nuevos_km
