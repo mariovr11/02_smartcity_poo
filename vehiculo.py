@@ -56,7 +56,54 @@ class Vehiculo:
     @kilometros_totales.setter
     def kilometros_totales(self, nuevos_km: float) -> None:
         if nuevos_km < self._kilometros_totales:
-            raise ValueError(
-                "Los kilómetros no pueden disminuir (fraude de odómetro)."
-            )
+            raise ValueError("Los kilómetros no pueden disminuir (fraude de odómetro).")
         self._kilometros_totales = nuevos_km
+class CocheElectrico(Vehiculo):
+    """Subclase que representa un automóvil eléctrico de pasajeros."""
+
+    def __init__(self, matricula: str, modelo: str, capacidad_kwh: float, plazas: int = 5):
+        # 1. Delegamos en la superclase para inicializar los atributos comunes
+        super().__init__(matricula, modelo, capacidad_kwh)
+        # 2. Inicializamos el atributo exclusivo de esta subclase
+        self.plazas: int = plazas
+
+    def obtener_estado(self) -> str:
+        """Sobreescribe obtener_estado() añadiendo las plazas del vehículo."""
+        estado_base = super().obtener_estado()
+        return f"{estado_base} | Plazas: {self.plazas}"
+class PatineteElectrico(Vehiculo):
+    """Subclase que representa un patinete eléctrico."""
+
+    def __init__(self, matricula: str, modelo: str, capacidad_kwh: float, velocidad_maxima_kmh: float = 25.0):
+        # 1. Inicializamos los atributos de la clase padre
+        super().__init__(matricula, modelo, capacidad_kwh)
+
+        # 2. Comprobamos el límite legal de velocidad
+        if velocidad_maxima_kmh > 25.0:
+            raise ValueError(
+                "La velocidad máxima legal en ciudad es 25 km/h."
+            )
+
+        # 3. Guardamos el atributo propio del patinete
+        self.velocidad_maxima_kmh = velocidad_maxima_kmh
+
+    def conducir(self, distancia_km: float) -> bool:
+        """Sobreescribe conducir con un consumo de 0.02 kWh/km."""
+
+        energia_necesaria = distancia_km * 0.02
+        porcentaje_consumido = (
+            energia_necesaria / self.capacidad_kwh
+        ) * 100.0
+
+        if self.nivel_bateria >= porcentaje_consumido:
+            self.nivel_bateria -= porcentaje_consumido
+            self.kilometros_totales += distancia_km
+            return True
+        else:
+            return False
+
+    def obtener_estado(self) -> str:
+        """Añade la velocidad máxima al estado del vehículo."""
+
+        estado_base = super().obtener_estado()
+        return f"{estado_base} | Vel. Máx: {self.velocidad_maxima_kmh} km/h"
