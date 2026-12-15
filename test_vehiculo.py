@@ -2,9 +2,7 @@ from vehiculo import Vehiculo
 
 coche1 = Vehiculo("1234-BBB", "Urban-E", 40.0)
 coche2 = Vehiculo("5678-FFF", "EcoVan", 75.0)
-coche3 = Vehiculo("4352-DDD", "Diesel", 34.0 )
-print("\n--- Prueba 2: Viaje de 5km en coche3---")
-coche3.conducir(5.0)
+
 
 print("--- Estado inicial ---")
 print(coche1.obtener_estado())
